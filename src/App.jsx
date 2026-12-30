@@ -627,7 +627,7 @@ function App() {
               })}
             </div>
             <div className="results-actions"><button className="primary-button" onClick={retakePractice}>Retake Exam</button><button className="practice-secondary" onClick={closePractice}>Back to Dashboard</button></div>
-          </div> : <div className="question-screen reference-question-screen">
+          </div> :                     <div className="question-screen reference-question-screen">
             <button className="calculator-toggle" onClick={() => setCalculatorOpen((open) => !open)} aria-label="Toggle calculator">Calculator</button>
             {calculatorOpen && <div className="calculator-panel" aria-label="Calculator">
               <div className="calculator-display">{calculatorValue}</div>

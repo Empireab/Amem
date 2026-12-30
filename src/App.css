@@ -416,10 +416,10 @@ button { color: inherit; }
 .submit-confirm-actions .primary-button { border: 0; background: #608668; color: #fff; }
 .calculator-toggle { position: absolute; top: 18px; right: 18px; z-index: 3; border: 1px solid #dce4da; border-radius: 8px; padding: 7px 10px; background: #fff; color: #526052; font-size: 10px; font-weight: 700; cursor: pointer; }
 .question-screen { position: relative; }
-.calculator-panel { position: absolute; top: 54px; right: 18px; z-index: 4; width: 190px; padding: 10px; border: 1px solid #dce4da; border-radius: 12px; background: #fff; box-shadow: 0 14px 36px #26352b24; }
-.calculator-display { min-height: 42px; margin-bottom: 8px; padding: 10px; overflow: hidden; border-radius: 8px; background: #f2f5f1; color: #26352b; font: 700 15px 'Manrope', sans-serif; text-align: right; }
+.calculator-panel { position: absolute; top: 66px; right: 18px; z-index: 4; width: 220px; padding: 12px; border: 1px solid #dce4da; border-radius: 12px; background: #fff; box-shadow: 0 14px 36px #26352b24; }
+.calculator-display { min-height: 48px; margin-bottom: 9px; padding: 12px; overflow: hidden; border-radius: 8px; background: #f2f5f1; color: #26352b; font: 700 17px 'Manrope', sans-serif; text-align: right; }
 .calculator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-.calculator-grid button { min-height: 34px; border: 0; border-radius: 7px; background: #edf1ec; color: #304134; font-weight: 700; cursor: pointer; }
+.calculator-grid button { min-height: 40px; border: 0; border-radius: 7px; background: #edf1ec; color: #304134; font-weight: 700; cursor: pointer; }
 .calculator-grid button:nth-child(4n), .calculator-grid button:last-child { background: #dce9dc; color: #3f6746; }
 .calculator-grid button:nth-child(15) { background: #608668; color: #fff; }
 
@@ -515,8 +515,8 @@ button { color: inherit; }
   .subject-selection-content { padding: 28px 20px; }
   .subject-options { grid-template-columns: 1fr; }
   .subject-stream.three-streams { grid-template-columns: 1fr; }
-  .calculator-panel { right: 10px; width: 165px; }
-  .calculator-grid button { min-height: 31px; }
+  .calculator-panel { right: 10px; width: 200px; }
+  .calculator-grid button { min-height: 36px; }
 }
 .results-screen { padding: 33px 38px 29px; text-align: center; }
 .results-check { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 14px; border-radius: 50%; background: #eaf3e7; color: #609168; }
