@@ -147,8 +147,8 @@ function AdminPanel() {
       </section>
       <section className="admin-section">
         <div className="admin-section-heading"><h2>All Payments</h2><span>{dataLoading ? 'Loading...' : `${data.payments.length} records`}</span></div>
-        {dataLoading ? <p className="admin-empty">Loading payments...</p> : data.payments.length === 0 ? <p className="admin-empty">No payments yet</p> : <div className="admin-table-wrap"><table><thead><tr><th>Email</th><th>Plan</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Expires</th></tr></thead><tbody>{data.payments.map((payment) => (
-          <tr key={payment.id}><td>{payment.email}</td><td>{payment.plan}</td><td>₦{payment.amount.toLocaleString()}</td><td><span className={`payment-status status-${payment.status}`}>{payment.status}</span></td><td>{formatDate(payment.createdAt)}</td><td>{formatDate(payment.expiresAt)}</td></tr>
+        {dataLoading ? <p className="admin-empty">Loading payments...</p> : data.payments.length === 0 ? <p className="admin-empty">No payments yet</p> : <div className="admin-table-wrap admin-payments-mobile"><table><thead><tr><th>Email</th><th>Plan</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Expires</th></tr></thead><tbody>{data.payments.map((payment) => (
+          <tr key={payment.id}><td data-label="Email">{payment.email}</td><td data-label="Plan">{payment.plan}</td><td data-label="Amount">₦{payment.amount.toLocaleString()}</td><td data-label="Status"><span className={`payment-status status-${payment.status}`}>{payment.status}</span></td><td data-label="Submitted">{formatDate(payment.createdAt)}</td><td data-label="Expires">{formatDate(payment.expiresAt)}</td></tr>
         ))}</tbody></table></div>}
       </section>
       <section className="admin-section">

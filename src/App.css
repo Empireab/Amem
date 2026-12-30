@@ -451,6 +451,8 @@ button { color: inherit; }
 .calculator-grid button:nth-child(15) { background: #608668; color: #fff; }
 
 .admin-shell { min-height: 100vh; padding: 32px max(24px, calc((100vw - 1100px) / 2)); background: linear-gradient(145deg, #eef4ef 0%, #f7f8f6 55%, #edf2ee 100%); color: #26352b; font-family: 'Manrope', sans-serif; }
+.admin-shell > * { width: min(100%, 1100px); margin-right: auto; margin-left: auto; }
+.admin-login-card { width: min(100%, 420px); }
 .admin-loading { display: grid; place-items: center; }
 .admin-loader { display: grid; justify-items: center; gap: 14px; color: #5d7862; font-size: 13px; }
 .admin-loader span { width: 34px; height: 34px; border: 3px solid #dce9dd; border-top-color: #608668; border-radius: 50%; animation: admin-spin .8s linear infinite; }
@@ -539,6 +541,17 @@ button { color: inherit; }
   .admin-users-mobile td::before { content: attr(data-label); flex: 0 0 92px; color: #7d877e; font-size: 11px; font-weight: 700; text-align: left; }
   .admin-users-mobile td:last-child { align-items: center; padding-top: 12px; margin-top: 5px; border-top: 1px solid #e7ece6; }
   .admin-users-mobile .admin-delete-user { min-width: 96px; min-height: 38px; padding: 9px 14px; }
+  .admin-payments-mobile table,
+  .admin-payments-mobile thead,
+  .admin-payments-mobile tbody,
+  .admin-payments-mobile tr,
+  .admin-payments-mobile td { display: block; width: 100%; box-sizing: border-box; }
+  .admin-payments-mobile thead { display: none; }
+  .admin-payments-mobile tbody { display: grid; gap: 12px; }
+  .admin-payments-mobile tr { padding: 15px; border: 1px solid #e2e7e1; border-radius: 12px; background: #fafbf9; }
+  .admin-payments-mobile td { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 7px 0; border: 0; white-space: normal; text-align: right; overflow-wrap: anywhere; }
+  .admin-payments-mobile td::before { content: attr(data-label); flex: 0 0 92px; color: #7d877e; font-size: 11px; font-weight: 700; text-align: left; }
+  .admin-payments-mobile td:first-child { padding-bottom: 12px; border-bottom: 1px solid #e7ece6; }
   .subject-selection-content { padding: 28px 20px; }
   .subject-options { grid-template-columns: 1fr; }
   .subject-stream.three-streams { grid-template-columns: 1fr; }
@@ -598,10 +611,32 @@ button { color: inherit; }
   .content-grid { grid-template-columns: minmax(0,1.45fr) minmax(220px,.85fr); gap: 15px; }
 }
 @media (max-width: 650px) {
-  .topbar { gap: 11px; padding: 0 14px; }
+  .topbar {
+    height: auto;
+    min-height: 66px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 8px 10px;
+    padding: 10px 14px;
+  }
+  .topbar > .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .topbar > .top-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .topbar > .global-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    width: 100%;
+  }
   .brand { font-size: 18px; gap: 7px; }
   .brand-mark { width: 31px; height: 31px; }
-  .global-search { height: 36px; padding: 0 9px; }
+  .global-search { height: 38px; padding: 0 11px; }
   .global-search input { font-size: 11px; }
   .global-search kbd, .profile-name, .profile-caret, .notification-button { display: none; }
   .top-actions { gap: 9px; }
@@ -632,9 +667,7 @@ button { color: inherit; }
   .school-card-footer > span { font-size: 7px; }
   .school-card-footer button { width: 21px; height: 21px; }
   .page-footer { gap: 8px; font-size: 7px; }
-  .topbar {
-    width: 100%;
-  }
+  .topbar { width: 100%; }
   .global-search {
     min-width: 0;
   }
@@ -699,8 +732,8 @@ button { color: inherit; }
   }
 }
 @media (max-width: 390px) {
-  .brand > span:last-child { display: none; }
-  .topbar { gap: 9px; }
+  .brand > span:last-child { display: inline; }
+  .topbar { gap: 8px 7px; }
   .school-grid { grid-template-columns: 1fr; }
   .school-card { min-height: 105px; padding: 11px; gap: 10px; }
   .school-mark { width: 35px; height: 35px; flex-basis: 35px; }
@@ -712,9 +745,6 @@ button { color: inherit; }
   .question-nav { gap: 5px; }.previous-button, .next-button, .submit-button { padding-right: 7px; padding-left: 7px; font-size: 8px; }
   .top-actions {
     gap: 5px;
-  }
-  .global-search {
-    max-width: 92px;
   }
   .auth-actions {
     gap: 4px;
@@ -828,4 +858,50 @@ button { color: inherit; }
   .history-row > span { display: none; }
   .school-picker-content { padding: 31px 22px 23px; }
   .school-picker-content h2 { font-size: 20px; }
+}
+
+/* Keep the landing page readable at every viewport size. */
+.welcome-subtitle { font-size: 14px; }
+.eyebrow, .section-overline { font-size: 11px; }
+.hero-copy h2 { font-size: 34px; }
+.hero-copy > p { font-size: 13px; }
+.hero-label { font-size: 11px; }
+.hero-meta { font-size: 10px; }
+.primary-button { font-size: 12px; }
+.section-heading h2,
+.panel-heading h2,
+.focus-top h2 { font-size: 19px; }
+.section-heading p,
+.panel-description,
+.welcome-subtitle,
+.school-card-main > p,
+.progress-heading p { font-size: 12px; }
+.school-card h3 { font-size: 13px; }
+.school-card-footer > span,
+.school-tag,
+.text-link,
+.filter-pill,
+.results-count { font-size: 10px; }
+.stat-text > span { font-size: 11px; }
+.stat-text strong { font-size: 22px; }
+.leader-info strong { font-size: 11px; }
+.leader-info span,
+.leader-score,
+.leaderboard-period,
+.panel-heading > a { font-size: 10px; }
+
+@media (max-width: 650px) {
+  .welcome-subtitle { font-size: 13px; max-width: 100%; }
+  .hero-copy h2 { font-size: 29px; }
+  .hero-copy > p { max-width: 100%; font-size: 12px; }
+  .hero-label { font-size: 10px; }
+  .hero-meta { flex-wrap: wrap; font-size: 9px; }
+  .section-heading h2,
+  .panel-heading h2,
+  .focus-top h2 { font-size: 18px; }
+  .school-card h3 { font-size: 12px; }
+  .school-card-main > p,
+  .section-heading p { font-size: 11px; }
+  .school-card-footer > span { font-size: 9px; }
+  .stat-text strong { font-size: 21px; }
 }
