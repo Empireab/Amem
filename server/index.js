@@ -41,7 +41,7 @@ await Promise.all([
 const app = express()
 const sessionCookieName = 'prepwise_session'
 const adminCookieName = 'ameyconcept_admin'
-const allowedFrontendUrl = FRONTEND_URL?.replace(/\/$/, '')
+const allowedFrontendUrl = (FRONTEND_URL || 'https://ameyconcept.vercel.app').replace(/\/$/, '')
 const cookieOptions = {
   httpOnly: true,
   sameSite: NODE_ENV === 'production' ? 'none' : 'lax',

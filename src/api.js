@@ -1,8 +1,10 @@
 export async function apiRequest(path, options = {}) {
-  const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+  const configuredApiUrl = import.meta.env.VITE_API_URL
+  const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  const apiBaseUrl = (configuredApiUrl || (!isLocalHost ? 'https://amem-cha8.onrender.com' : '')).replace(/\/$/, '')
   const response = await fetch(`${apiBaseUrl}/api${path}`, {
     ...options,
-    credentials: 'same-origin',
+    credentials: 'include',
     headers: {
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
