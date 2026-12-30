@@ -612,8 +612,8 @@ button { color: inherit; }
 }
 @media (max-width: 650px) {
   .topbar {
-    height: auto;
-    min-height: 66px;
+    height: 98px;
+    min-height: 98px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
@@ -627,12 +627,19 @@ button { color: inherit; }
   .topbar > .top-actions {
     grid-column: 2;
     grid-row: 1;
+    align-self: center;
   }
   .topbar > .global-search {
     grid-column: 1 / -1;
     grid-row: 2;
     max-width: none;
     width: 100%;
+  }
+  .topbar .mobile-menu {
+    margin-top: 7px;
+  }
+  .sidebar {
+    top: 98px;
   }
   .brand { font-size: 18px; gap: 7px; }
   .brand-mark { width: 31px; height: 31px; }
@@ -733,6 +740,7 @@ button { color: inherit; }
 }
 @media (max-width: 390px) {
   .brand > span:last-child { display: inline; }
+  .brand { font-size: 15px; }
   .topbar { gap: 8px 7px; }
   .school-grid { grid-template-columns: 1fr; }
   .school-card { min-height: 105px; padding: 11px; gap: 10px; }
@@ -751,7 +759,150 @@ button { color: inherit; }
   }
   .sign-in-button,
   .sign-up-button {
+    min-height: 36px;
     padding: 0 7px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 850px) {
+  .sign-in-button,
+  .sign-up-button {
+    min-height: 38px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  .nav-item {
+    height: 54px;
+    font-size: 16px;
+  }
+  .nav-caption {
+    font-size: 11px;
+  }
+  .sidebar-tip strong {
+    font-size: 13px;
+  }
+  .sidebar-tip p,
+  .sidebar-tip a,
+  .sidebar-bottom {
+    font-size: 12px;
+  }
+}
+
+/* Landing page: readable sizing from practice statistics to the footer. */
+.stats-grid,
+.content-grid,
+.right-column,
+.page-footer {
+  font-size: 13px;
+}
+.stat-card {
+  min-height: 108px;
+  padding: 18px 16px;
+}
+.stat-text > span {
+  font-size: 12px;
+}
+.stat-text strong {
+  font-size: 24px;
+}
+.stat-text em {
+  font-size: 10px;
+  line-height: 1.45;
+}
+.school-card {
+  min-height: 132px;
+  padding: 14px 13px;
+}
+.school-card h3 {
+  font-size: 14px;
+}
+.school-card-main > p {
+  font-size: 11px;
+}
+.school-card-footer > span,
+.school-tag {
+  font-size: 10px;
+}
+.leaderboard-panel,
+.focus-panel,
+.quote-card {
+  padding: 18px;
+}
+.panel-description,
+.leaderboard-period,
+.panel-heading > a,
+.leaderboard-link,
+.focus-subject > div span,
+.focus-subject > div strong,
+.subject-time,
+.focus-progress-label,
+.quote-card > span,
+.page-footer {
+  font-size: 11px;
+}
+.leader-info strong {
+  font-size: 12px;
+}
+.leader-info span,
+.leader-score {
+  font-size: 11px;
+}
+.quote-card p {
+  max-width: 235px;
+  font-size: 14px;
+}
+.focus-button {
+  height: 38px;
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .stat-card {
+    min-height: 94px;
+  }
+  .stat-text > span,
+  .school-card-main > p,
+  .panel-description,
+  .leaderboard-period,
+  .leaderboard-link,
+  .focus-subject > div span,
+  .subject-time,
+  .focus-progress-label,
+  .quote-card > span,
+  .page-footer {
+    font-size: 12px;
+  }
+  .stat-text em,
+  .school-card-footer > span,
+  .school-tag {
+    font-size: 11px;
+  }
+  .stat-text strong {
+    font-size: 23px;
+  }
+  .school-card {
+    min-height: 128px;
+  }
+  .school-card h3 {
+    font-size: 14px;
+  }
+  .leader-info strong {
+    font-size: 13px;
+  }
+  .leader-info span,
+  .leader-score,
+  .focus-subject > div strong,
+  .focus-button {
+    font-size: 12px;
+  }
+  .quote-card p {
+    font-size: 15px;
+  }
+  .page-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 }
 
