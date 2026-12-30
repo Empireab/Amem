@@ -1,7 +1,6 @@
 export async function apiRequest(path, options = {}) {
   const configuredApiUrl = import.meta.env.VITE_API_URL
-  const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-  const apiBaseUrl = (configuredApiUrl || (!isLocalHost ? 'https://amem-cha8.onrender.com' : '')).replace(/\/$/, '')
+  const apiBaseUrl = import.meta.env.DEV ? (configuredApiUrl || '').replace(/\/$/, '') : ''
   const response = await fetch(`${apiBaseUrl}/api${path}`, {
     ...options,
     credentials: 'include',
